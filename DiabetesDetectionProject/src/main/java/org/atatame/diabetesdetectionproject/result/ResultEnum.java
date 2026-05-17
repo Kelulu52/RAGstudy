@@ -1,0 +1,30 @@
+package org.atatame.diabetesdetectionproject.result;
+
+import lombok.Getter;
+
+@Getter
+public enum ResultEnum {
+    SUCCESS(200,"操作成功"),
+    FAIL(201,"操作失败"),
+
+    USER_EXISTED(301,"用户已存在"),
+    USER_NOT_EXISTED(306,"用户不存在"),
+    USER_IS_BANED(309,"用户已被禁用"),
+    ACCOUNT_PASSWORD_ERROR(302,"密码错误"),
+    ACCOUNT_EMPTY(303,"用户名或密码错不能为空"),
+    CAPTCHA_EXPIRED(304,"验证码过期"),
+    CAPTCHA_ERROR(305,"验证码错误"),
+    TOKEN_NOT_VALIDATE(307, "令牌非法"),
+    TOKEN_EMPTY(308,"空令牌"),
+    LIMITED_AUTHORITY(310,"权限不够"),
+
+    PARAMS_EMPTY(400,"参数不能为空");
+
+    private final Integer code;
+    private final String message;
+
+    ResultEnum(Integer code, String message) {
+        this.code = code;
+        this.message = message;
+    }
+}

@@ -1,0 +1,42 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: DiabetesDetectionProject
+  datasource:
+    url: "jdbc:mysql://localhost:3306/diabetes?useSSL=false&serverTimezone=Asia/Shanghai"
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+  servlet:
+    multipart:
+      # 单个文件最大大小
+      max-file-size: 50MB
+      # 所有上传文件最大大小
+      max-request-size: 50MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss  # 自定义格式
+    time-zone: GMT+8               # 时区
+    serialization:
+      write-dates-as-timestamps: false  # 禁用时间戳格式
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #开启sql日志
+    map-underscore-to-camel-case: true #开启实体类与数据库字段驼峰匹配
+  global-config:
+    db-config:
+      logic-delete-field: is_deleted  # 逻辑删除字段名
+      logic-delete-value: 1        # 逻辑已删除值
+      logic-not-delete-value: 0    # 逻辑未删除值
+
+minio:
+  url: http://127.0.0.1:9000
+  accessKey: admin
+  secretKey: password
+  bucketName: atatame
